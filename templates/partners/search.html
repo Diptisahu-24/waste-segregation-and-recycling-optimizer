@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<form method="get" class="row g-2 mb-4">
+  <div class="col-md-8"><input name="q" value="{{ q }}" class="form-control"
+       placeholder="Kya bechna hai? (plastic, polythene, metal...)"></div>
+  <input type="hidden" name="lat" id="lat"><input type="hidden" name="lng" id="lng">
+  <div class="col-md-4"><button class="btn btn-success w-100">Search</button></div>
+</form>
+<script>
+navigator.geolocation && navigator.geolocation.getCurrentPosition(p => {
+  document.getElementById('lat').value = p.coords.latitude;
+  document.getElementById('lng').value = p.coords.longitude;
+});
+</script>
+
+{% for r in results %}
+<div class="card mb-2"><div class="card-body d-flex justify-content-between">
+  <div>
+    <h5><a href="{% url 'partner_detail' r.partner.pk %}">{{ r.partner.business_name }}</a></h5>
+    <div>{{ r.catalog.waste_type.name }}: <b>₹{{ r.catalog.price_per_kg }}/kg</b></div>
+    <small>⭐ {{ r.partner.average_rating|floatformat:1 }} |
+      {% if r.distance is not None %}{{ r.distance }} km door{% else %}Distance unknown{% endif %}</small>
+  </div>
+  {% if user.is_authenticated and user.role == 'customer' %}
+  <a class="btn btn-outline-success align-self-center" href="{% url 'create_pickup' r.partner.pk %}">Request Pickup</a>
+  {% endif %}
+</div></div>
+{% empty %}{% if q %}<p>Koi partner nahi mila.</p>{% endif %}{% endfor %}
+{% endblock %}

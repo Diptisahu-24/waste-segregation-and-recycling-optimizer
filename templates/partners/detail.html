@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>{{ partner.business_name }} ⭐ {{ partner.average_rating|floatformat:1 }}</h3>
+<p><b>Instructions:</b> {{ partner.instructions_text|default:"-" }}</p>
+<ul>{% for c in partner.catalog.all %}{% if c.is_active %}
+  <li>{{ c.waste_type.name }} - ₹{{ c.price_per_kg }}/kg</li>{% endif %}{% endfor %}</ul>
+<a class="btn btn-success" href="tel:{{ partner.contact_number }}">📞 Call</a>
+<a class="btn btn-outline-success" target="_blank"
+   href="https://wa.me/91{{ partner.contact_number }}">WhatsApp</a>
+{% endblock %}
