@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block title %}EcoCycle · Give waste a better next life{% endblock %}
+{% block content %}
+<main>
+  <section class="hero page-wrap">
+    <div class="hero-copy reveal">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> A smarter way to let go</div>
+      <h1>Waste has<br>a <em>next life.</em></h1>
+      <p class="hero-lede">Know what goes where, find the right local recycler, and make your next pickup count.</p>
+      <div class="hero-actions">
+        <a class="button button-dark" href="{% url 'waste_prediction' %}">Sort something <span>↗</span></a>
+        <a class="button button-light" href="{% url 'search' %}">Explore recyclers <span>→</span></a>
+      </div>
+      <div class="hero-proof"><span class="proof-icon">✳</span><span>Built around practical choices, not perfect ones.</span></div>
+    </div>
+
+    <div class="hero-visual reveal" aria-label="EcoCycle material recovery overview">
+      <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+      <div class="visual-topline"><span>THE MATERIAL LOOP</span><span class="live-chip"><i></i> OPEN</span></div>
+      <div class="leaf-scene">
+        <div class="leaf-shape leaf-a"></div><div class="leaf-shape leaf-b"></div><div class="leaf-stem"></div>
+        <div class="glass-bottle"><div class="bottle-neck"></div><div class="bottle-label">RE<br>USE</div><div class="bottle-glint"></div></div>
+        <div class="scene-spark spark-a">✳</div><div class="scene-spark spark-b">✦</div>
+      </div>
+      <div class="visual-bottom">
+        <div><span class="micro-label">FROM DISCARDED TO DISCOVERED</span><strong>Keep good things<br>in circulation.</strong></div>
+        <span class="round-arrow">↗</span>
+      </div>
+      <div class="floating-note"><span class="note-icon">♻</span><span><b>One better choice</b><small>starts the next loop</small></span></div>
+    </div>
+  </section>
+
+  <section class="signal-row page-wrap" aria-label="EcoCycle features">
+    <span><b>01</b> Identify your materials</span><span class="signal-divider"></span>
+    <span><b>02</b> Find a trusted partner</span><span class="signal-divider"></span>
+    <span><b>03</b> Arrange a pickup</span>
+  </section>
+
+  <section class="section page-wrap" id="how-it-works">
+    <div class="section-intro reveal"><div><div class="eyebrow eyebrow-muted">A SMALLER, CLEARER LOOP</div><h2>Good recycling starts<br>with <em>knowing where.</em></h2></div><p>EcoCycle brings simple waste guidance and local recovery partners into one place, so the next step feels easy.</p></div>
+    <div class="feature-grid">
+      <article class="feature-card feature-card-sage reveal"><div class="feature-top"><span class="feature-index">01 / IDENTIFY</span><span class="feature-icon">◉</span></div><div class="feature-art art-scan"><div class="scan-card"><span>IMAGE ANALYSIS</span><div class="scan-lines"><i></i><i></i><i></i></div><b>Material found <strong>↗</strong></b></div><span class="scan-corner corner-one"></span><span class="scan-corner corner-two"></span></div><h3>Make the right sort.</h3><p>Take or upload a photo. The trained image model suggests a material and a practical next step.</p><a href="{% url 'waste_prediction' %}" class="text-link">Try the AI sorter <span>↗</span></a></article>
+      <article class="feature-card feature-card-sand reveal"><div class="feature-top"><span class="feature-index">02 / CONNECT</span><span class="feature-icon">⌖</span></div><div class="feature-art art-map"><div class="map-road road-one"></div><div class="map-road road-two"></div><div class="map-road road-three"></div><span class="map-pin pin-one">⌖</span><span class="map-pin pin-two">⌖</span><span class="map-you">YOU</span><div class="map-caption">LOCAL RECOVERY<br><b>Partners, nearby</b></div></div><h3>Meet your local loop.</h3><p>Browse verified recyclers by material, see their accepted items, and compare pickup options.</p><a href="{% url 'search' %}" class="text-link">Find a recycler <span>↗</span></a></article>
+      <article class="feature-card feature-card-cream reveal"><div class="feature-top"><span class="feature-index">03 / RECOVER</span><span class="feature-icon">↗</span></div><div class="feature-art art-pickup"><div class="pickup-ticket"><span class="ticket-date">NEXT STEP</span><div class="ticket-row"><span class="ticket-check">✓</span><span><b>Request a pickup</b><small>Choose a partner & a time</small></span></div><div class="ticket-rule"></div><div class="ticket-row ticket-muted"><span class="ticket-check">02</span><span><b>Stay in the loop</b><small>Follow your request</small></span></div></div></div><h3>Turn intent into action.</h3><p>Send a pickup request with your material, estimated weight, and preferred date.</p><a href="{% url 'customer_signup' %}" class="text-link">Get started <span>↗</span></a></article>
+    </div>
+  </section>
+
+  <section class="impact-section">
+    <div class="impact-inner page-wrap">
+      <div class="impact-copy reveal"><div class="eyebrow eyebrow-light">A BETTER LOOP, TOGETHER</div><h2>Clarity for you.<br><em>Value kept in use.</em></h2><p>Your dashboard keeps your classifications and pickup requests together. Partners can list accepted materials and follow collection requests in one place.</p><a href="{% url 'customer_signup' %}" class="button button-lime">Make your first move <span>↗</span></a></div>
+      <div class="impact-board reveal">
+        <div class="board-heading"><span>ECOCYCLE / COMMUNITY</span><span class="board-date">RIGHT NOW</span></div>
+        <div class="board-rule"></div>
+        <div class="board-stat"><div class="board-number">{{ partner_count|default:0 }}</div><div><b>verified recovery partners</b><small>Ready to be discovered</small></div><span class="stat-mark">↗</span></div>
+        <div class="board-rule"></div>
+        <div class="board-stat"><div class="board-number">{{ material_count|default:0 }}</div><div><b>materials classified</b><small>One clearer next step at a time</small></div><span class="stat-mark">✳</span></div>
+        <div class="board-rule"></div>
+        <div class="board-foot"><span>RECOVERED WEIGHT</span><b>{{ recovered_weight|floatformat:1 }} kg</b></div>
+        <div class="board-orb orb-small"></div><div class="board-orb orb-large"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing page-wrap reveal"><div><div class="eyebrow eyebrow-muted">YOUR NEXT STEP IS SIMPLE</div><h2>Give one thing<br>a <em>better ending.</em></h2></div><a class="button button-dark" href="{% url 'waste_prediction' %}">Classify an item <span>↗</span></a></section>
+</main>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}{% if account_type == 'partner' %}Join as a recycler{% else %}Create your account{% endif %} · EcoCycle{% endblock %}
+{% block content %}
+<main class="auth-layout auth-layout-signup page-wrap">
+  <section class="auth-aside"><div class="eyebrow eyebrow-light">A BETTER LOOP STARTS HERE</div><h1>{% if account_type == 'partner' %}Make recovery<br>your <em>business.</em>{% else %}Waste has a<br>better <em>next step.</em>{% endif %}</h1><p>{% if account_type == 'partner' %}List the materials you accept, share your rates, and connect with people ready to recycle.{% else %}Classify what you have, discover trusted partners, and keep your pickups in one place.{% endif %}</p><div class="auth-aside-note"><span>✳</span><b>Practical progress beats perfect plans.</b></div></section>
+  <section class="auth-card auth-card-wide"><div class="eyebrow eyebrow-muted">{% if account_type == 'partner' %}PARTNER SIGN UP{% else %}CUSTOMER SIGN UP{% endif %}</div><h2>Create your account.</h2><p class="auth-subtitle">A few details and you’re on your way.</p>
+    <form method="post" class="form-stack">{% csrf_token %}
+      {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+      {% for field in form %}<label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span class="required-mark">*</span>{% endif %}</label>{{ field }}{% if field.help_text %}<small class="field-help">{{ field.help_text|safe }}</small>{% endif %}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}{% endfor %}
+      <button class="button button-dark button-full" type="submit">Create account <span>↗</span></button>
+    </form>
+    <div class="auth-foot">Already with us? <a href="{% url 'login' %}">Log in</a></div>
+    {% if account_type != 'partner' %}<div class="partner-signup-nudge">Recycling business? <a href="{% url 'partner_signup' %}">Join as a partner →</a></div>{% endif %}
+  </section>
+</main>
+{% endblock %}

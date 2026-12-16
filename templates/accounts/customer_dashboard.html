@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Your dashboard · EcoCycle{% endblock %}
+{% block content %}
+<main class="page-wrap dashboard-page">
+  <div class="page-title-row"><div><div class="eyebrow eyebrow-muted">YOUR CIRCULARITY DESK</div><h1>Hello, {{ user.first_name|default:user.username }}.</h1><p>Everything you’ve sorted and scheduled, all in one place.</p></div><a href="{% url 'waste_prediction' %}" class="button button-dark">Sort something <span>↗</span></a></div>
+  <div class="metric-grid">
+    <article class="metric-card metric-card-primary"><span>ITEMS CLASSIFIED</span><strong>{{ classified_count }}</strong><small>Your personal material history</small><i>◉</i></article>
+    <article class="metric-card"><span>ACTIVE PICKUPS</span><strong>{{ active_pickups }}</strong><small>Requests moving through the loop</small><i>↗</i></article>
+    <article class="metric-card"><span>RECYCLED BY WEIGHT</span><strong>{{ recycled_kg|floatformat:1 }} <small>kg</small></strong><small>Confirmed completed pickups</small><i>♻</i></article>
+  </div>
+  <div class="dashboard-columns">
+    <section class="panel-card"><div class="panel-heading"><div><div class="eyebrow eyebrow-muted">RECENT ACTIVITY</div><h2>Classifications</h2></div><a class="text-link" href="{% url 'waste_history' %}">View all <span>↗</span></a></div>
+      {% if entries %}<div class="activity-list">{% for entry in entries %}<div class="activity-item"><span class="activity-glyph">◉</span><div class="activity-copy"><b>{{ entry.predicted_type|title }}</b><small>{{ entry.created_at|date:'M j, Y · g:i A' }} · {{ entry.confidence_score|floatformat:0 }}% confidence</small></div><span class="status status-{{ entry.status }}">{{ entry.get_status_display }}</span></div>{% endfor %}</div>{% else %}<div class="empty-state"><span>✳</span><h3>Your first sort is a good place to start.</h3><p>Upload a photo and see what the AI sorter recommends.</p><a href="{% url 'waste_prediction' %}" class="text-link">Classify an item <span>↗</span></a></div>{% endif %}
+    </section>
+    <section class="panel-card"><div class="panel-heading"><div><div class="eyebrow eyebrow-muted">OUT IN THE WORLD</div><h2>Pickup requests</h2></div><a class="text-link" href="{% url 'my_requests' %}">View all <span>↗</span></a></div>
+      {% if pickup_requests %}<div class="activity-list">{% for pickup in pickup_requests %}<a class="request-row" href="{% url 'my_requests' %}"><span class="request-symbol">↗</span><span class="activity-copy"><b>{{ pickup.partner.business_name }}</b><small>{{ pickup.waste_description|truncatechars:44 }}</small></span><span class="status status-{{ pickup.status }}">{{ pickup.get_status_display }}</span></a>{% endfor %}</div>{% else %}<div class="empty-state"><span>⌖</span><h3>No pickups yet.</h3><p>Find a nearby partner and arrange a collection.</p><a href="{% url 'search' %}" class="text-link">Find a recycler <span>↗</span></a></div>{% endif %}
+    </section>
+  </div>
+  <section class="dashboard-nudge"><div><div class="eyebrow eyebrow-light">NEED A LOCAL HAND?</div><h2>Find someone who can use<br>what you no longer need.</h2></div><a href="{% url 'search' %}" class="button button-lime">Explore recyclers <span>↗</span></a></section>
+</main>
+{% endblock %}

@@ -1,141 +1,48 @@
-# Waste Segregation and Recycling Optimizer
+# EcoCycle Waste Marketplace
 
-A Django-based waste marketplace that connects customers with verified recycling partners. The project is designed to classify waste, find nearby partners by waste category, manage pickup requests, and record recycling transactions.
+A Django application for classifying waste, discovering verified recycling partners, listing accepted materials and requesting pickups. This local version combines the marketplace models and workflows from the teammate repository with the trained six-class image model and EcoCycle interface already in this checkout.
 
-## Project Overview
+## Features
 
-The application uses a role-based user model for customers, partners, and administrators. Customers can search for recycling partners, view partner catalogs and prices, and request pickups. Partners maintain business details, service areas, waste catalogs, and verification status.
+- Waste image classification with the local MobileNetV2 model (Glass, Metal, Organic, Other, Paper and Plastic)
+- Upload, drag-and-drop and camera capture
+- Disposal guidance and optional signed-in classification history
+- Customer and recycling partner accounts
+- Verified recycler discovery by material and optional browser location
+- Partner material catalogs and per-kilogram prices
+- Pickup requests, partner scheduling and status tracking
+- Customer and partner dashboards
+- Django admin for verification and marketplace management
 
-The repository currently contains the core data models and an initial set of views/templates. Some workflow screens and URL routes are still under development.
+## Run locally (Windows PowerShell)
 
-## Current Features
-
-- Custom Django user model with `customer`, `partner`, and `admin` roles
-- Customer and partner registration forms
-- Role-based dashboard redirect
-- Partner profiles with:
-  - Business name and contact details
-  - Service radius
-  - Verification status
-  - Average rating
-  - Handling instructions
-- Waste types with parent categories and classifier labels
-- Partner waste catalogs with prices per kilogram
-- Partner search by waste name or category
-- Browser geolocation support and distance calculation using the Haversine formula
-- Waste-entry records with classification confidence, quantity, image, and status
-- Pickup request, transaction, and rating models
-- Django admin registration for project models
-- Placeholder waste classifier that randomly selects a supported label
-
-## Application Structure
-
-| App | Purpose |
-|---|---|
-| `accounts` | Custom user model, signup forms, login/logout routes, and role-based dashboard redirect |
-| `waste` | Waste entries and temporary image classification logic |
-| `partners` | Partner profiles, waste types, catalogs, search, and partner details |
-| `requests_app` | Pickup requests, transactions, and partner ratings |
-| `ai_assistant` | Reserved app for future AI assistant functionality |
-| `waste_marketplace` | Project settings, root URL configuration, ASGI, and WSGI |
-| `templates` | Shared layout and partner search/detail templates |
-
-## Data Model Summary
-
-- `User` extends `AbstractUser` with role, phone, city, latitude, and longitude.
-- `WasteEntry` stores a user's waste image, predicted category, confidence, quantity, composite status, and processing status.
-- `Partner` stores a partner's business details and verification/rating information.
-- `WasteType` describes a waste category and the label expected by the classifier.
-- `PartnerWasteCatalog` maps each partner to accepted waste types and prices.
-- `PickupRequest` connects a customer to a partner and can reference multiple waste entries.
-- `Transaction` records payment and points for a completed request.
-- `Rating` stores customer feedback for a partner.
-
-## Technology
-
-- Python 3.12 or newer
-- Django 6.0
-- PostgreSQL
-- `psycopg` PostgreSQL driver
-- Pillow for image fields
-- Bootstrap 5 CDN for the current templates
-
-## Local Setup
-
-### 1. Create and activate a virtual environment
-
-Windows PowerShell:
+Python 3.14 is supported by the dependencies in this checkout. From the repository directory:
 
 ```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-```
-
-### 2. Install dependencies
-
-The repository does not currently include a `requirements.txt`. Install the packages used by the project:
-
-```powershell
-pip install "Django==6.0" Pillow "psycopg[binary]"
-```
-
-### 3. Configure PostgreSQL
-
-The project currently expects PostgreSQL in `waste_marketplace/settings.py`. Create a database and update the `DATABASES` settings with your local database name, user, password, host, and port.
-
-The configured database name is `waste_mdb`. Do not commit real database passwords or production secrets.
-
-### 4. Apply migrations
-
-```powershell
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
 python manage.py migrate
+python manage.py runserver
 ```
 
-### 5. Create an administrator
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000). The default database is the local `db.sqlite3`; no PostgreSQL setup is needed. The classifier model is loaded the first time an image is analyzed, so the first prediction can take a little longer.
+
+Create an administrator when needed:
 
 ```powershell
 python manage.py createsuperuser
 ```
 
-### 6. Run the development server
+Admin users can mark partner profiles as verified before those partners appear in public search.
 
-```powershell
-python manage.py runserver
-```
+## Environment options
 
-Open `http://127.0.0.1:8000/`.
+- `DJANGO_SECRET_KEY`: override the development key before deployment.
+- `DJANGO_DEBUG`: `true` for local development; use `false` for a production deployment.
+- `DJANGO_ALLOWED_HOSTS`: comma-separated allowed hosts.
+- `DJANGO_SQLITE_PATH`: optionally point SQLite at a different local database file.
+- `DB_ENGINE=postgresql`: optionally use PostgreSQL with `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST` and `DB_PORT`.
 
-## Important Current Limitations
+## Repository notes
 
-- The project is a scaffold and is not yet a complete end-to-end application.
-- `waste/classifier.py` is a temporary random classifier, not an AI/ML model.
-- The partner URL configuration is currently empty, so search/detail routes are not yet exposed.
-- The requests and AI assistant URL configurations are empty.
-- Account templates (`accounts/login.html`, signup templates) are referenced but are not present in `templates/`.
-- `MEDIA_URL` and `MEDIA_ROOT` are referenced by the root URL configuration but are not defined in settings.
-- Database credentials are currently stored directly in `settings.py` and should be moved to environment variables before sharing or deployment.
-- `DEBUG=True`, a development secret key, and an empty `ALLOWED_HOSTS` list are not production-safe.
-- The test files currently contain only Django's generated placeholders.
-- The repository contains generated `__pycache__` files and a SQLite database; these should normally be excluded with a `.gitignore`.
-
-## Suggested Next Steps
-
-1. Add a `requirements.txt` or `pyproject.toml`.
-2. Move secrets and database settings to environment variables.
-3. Complete partner, request, and assistant URL routes and views.
-4. Add the missing account templates.
-5. Replace the random classifier with a trained model or external classification service.
-6. Add customer dashboards, partner dashboards, pickup creation, status updates, and transaction workflows.
-7. Add automated tests for authentication, partner search, distance calculation, and request lifecycle.
-8. Add `.gitignore`, remove generated caches/database files from version control, and configure media/static files.
-9. Add production security settings and deployment instructions.
-
-## Development Commands
-
-```powershell
-python manage.py check
-python manage.py makemigrations
-python manage.py migrate
-python manage.py test
-python manage.py runserver
-```
+The teammate repository uses a temporary random classifier and hard-coded PostgreSQL credentials. This checkout uses the trained model stored in `ai_assistant/ml/saved_model/` and defaults to SQLite for a zero-configuration local run. The classifier is a model prediction, not a guarantee of local recycling acceptance; users should follow their recycler’s guidance.

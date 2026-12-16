@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}AI waste sorter · EcoCycle{% endblock %}
+{% block content %}
+<main class="page-wrap sorter-page">
+  <section class="sorter-heading"><div class="eyebrow eyebrow-muted"><span class="eyebrow-dot"></span> ECOCYCLE MATERIAL INTELLIGENCE</div><h1>What have <em>you got?</em></h1><p>Share a photo. Get a material prediction and a useful next step.</p></section>
+  <div class="sorter-grid">
+    <section class="panel-card sorter-input-card"><div class="sorter-card-heading"><div><span class="step-number">01</span><div><div class="eyebrow eyebrow-muted">ADD A PHOTO</div><h2>Show us the item.</h2></div></div><span class="private-chip">PRIVATE BY DEFAULT</span></div>
+      <form method="post" enctype="multipart/form-data" class="sorter-form">{% csrf_token %}<div class="capture-tabs"><button type="button" class="capture-tab active" data-upload-tab>↑ <span>Upload</span></button><button type="button" class="capture-tab" data-camera-tab>◎ <span>Use camera</span></button></div>
+        <label class="dropzone" for="waste-image" data-dropzone><input id="waste-image" type="file" name="waste_image" accept="image/jpeg,image/png,image/webp" required><span class="upload-symbol">↑</span><b>Drop an image here, or <u>browse</u></b><small>JPG, PNG or WebP · up to 10 MB</small><span class="preview-wrap" data-preview-wrap hidden><img data-image-preview alt="Selected item preview"><small data-file-name></small></span></label>
+        <div class="camera-panel" data-camera-panel hidden><video data-camera-video autoplay playsinline></video><div class="camera-actions"><button type="button" class="button button-small button-dark" data-capture>Capture photo</button><button type="button" class="button button-small button-outline" data-stop-camera>Stop camera</button></div><p data-camera-error class="field-error" hidden></p></div>
+        <button type="submit" class="button button-dark button-full sorter-submit">Analyze material <span>↗</span></button><p class="form-note">Clear light and a simple background help the model see the item.</p>
+      </form>
+    </section>
+    <section class="panel-card sorter-result-card"><div class="sorter-card-heading"><div><span class="step-number step-number-soft">02</span><div><div class="eyebrow eyebrow-muted">YOUR RESULT</div><h2>{% if result %}Material recognized.{% else %}Your result will appear here.{% endif %}</h2></div></div><span class="model-badge">✳ TRAINED MODEL</span></div>
+      {% if result %}<div class="analysis-result"><div class="result-art"><span class="result-ring"></span><span class="result-material">{{ result.category|slice:':1'|upper }}</span><span class="result-spark">✦</span></div><div class="result-category"><span class="eyebrow eyebrow-muted">MOST LIKELY MATERIAL</span><h3>{{ result.category|title }}</h3><div class="confidence-line"><span>Model confidence</span><b>{{ result.confidence|floatformat:1 }}%</b></div><div class="confidence-track"><span style="width: {{ result.confidence }}%"></span></div></div><div class="recommendation"><span class="recommendation-icon">↗</span><p>{{ result.recommendation }}</p></div>{% if user.is_authenticated %}<a class="text-link" href="{% url 'waste_history' %}">Saved to your material history <span>↗</span></a>{% else %}<a class="text-link" href="{% url 'customer_signup' %}">Create an account to save your results <span>↗</span></a>{% endif %}{% if image_url %}<img class="result-upload" src="{{ image_url }}" alt="Image analyzed by EcoCycle">{% endif %}</div>
+      {% else %}<div class="result-empty"><div class="result-placeholder-orbit"><span>◉</span><i>✳</i></div><h3>One photo can make the next step clearer.</h3><p>We’ll identify the most likely material and share a practical handling tip.</p><div class="result-steps"><span><b>01</b> Add a clear photo</span><span><b>02</b> Get a material prediction</span><span><b>03</b> Choose the next step</span></div></div>{% endif %}
+      {% if error %}<div class="form-errors">{{ error }}</div>{% endif %}
+    </section>
+  </div>
+  <div class="sorter-footnote"><span>✳</span><p>Image predictions are suggestions. Local collection rules vary, so check with a recycler when in doubt.</p></div>
+</main>
+{% endblock %}

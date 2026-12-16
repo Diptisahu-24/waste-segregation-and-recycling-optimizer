@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Request a pickup · EcoCycle{% endblock %}
+{% block content %}
+<main class="page-wrap request-page">
+  <a class="back-link" href="{% url 'partner_detail' partner.pk %}">← Back to {{ partner.business_name }}</a>
+  <div class="request-layout"><section class="request-intro"><div class="eyebrow eyebrow-muted">A BETTER NEXT STEP</div><h1>Let’s get your<br>materials <em>moving.</em></h1><p>Send {{ partner.business_name }} a few details and they can follow up to confirm the collection.</p><div class="request-partner"><span class="partner-avatar">{{ partner.business_name|slice:':1'|upper }}</span><span><b>{{ partner.business_name }}</b><small>Verified EcoCycle partner</small></span></div></section>
+    <section class="panel-card request-form-card"><div class="eyebrow eyebrow-muted">PICKUP DETAILS</div><h2>Tell us what you have.</h2><form method="post" class="form-stack">{% csrf_token %}{% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}{% for field in form %}<label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span class="required-mark">*</span>{% endif %}</label>{{ field }}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}{% endfor %}<button type="submit" class="button button-dark button-full">Send pickup request <span>↗</span></button><small class="fine-print">No payment is taken now. The partner will confirm pickup details with you.</small></form></section>
+  </div>
+</main>
+{% endblock %}

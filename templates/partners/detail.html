@@ -1,10 +1,11 @@
 {% extends 'base.html' %}
+{% block title %}{{ partner.business_name }} · EcoCycle{% endblock %}
 {% block content %}
-<h3>{{ partner.business_name }} ⭐ {{ partner.average_rating|floatformat:1 }}</h3>
-<p><b>Instructions:</b> {{ partner.instructions_text|default:"-" }}</p>
-<ul>{% for c in partner.catalog.all %}{% if c.is_active %}
-  <li>{{ c.waste_type.name }} - ₹{{ c.price_per_kg }}/kg</li>{% endif %}{% endfor %}</ul>
-<a class="btn btn-success" href="tel:{{ partner.contact_number }}">📞 Call</a>
-<a class="btn btn-outline-success" target="_blank"
-   href="https://wa.me/91{{ partner.contact_number }}">WhatsApp</a>
+<main class="page-wrap detail-page">
+  <a class="back-link" href="{% url 'search' %}">← All recyclers</a>
+  <section class="detail-hero"><div><div class="eyebrow eyebrow-muted">VERIFIED RECOVERY PARTNER</div><h1>{{ partner.business_name }}</h1><p class="detail-location">{{ partner.user.city|default:'Local collection partner' }} · Serves a {{ partner.service_area_radius_km|floatformat:0 }} km radius</p><div class="detail-rating"><span>★ {{ partner.average_rating|floatformat:1 }}</span> community rating</div></div><span class="partner-avatar partner-avatar-large">{{ partner.business_name|slice:':1'|upper }}</span></section>
+  <div class="detail-columns"><section class="panel-card"><div class="panel-heading"><div><div class="eyebrow eyebrow-muted">MATERIAL CATALOG</div><h2>What they can recover</h2></div></div>{% if catalogs %}<div class="catalog-list">{% for item in catalogs %}<div class="catalog-row"><span class="material-dot">{{ item.waste_type.name|slice:':1' }}</span><b>{{ item.waste_type.name }}</b><small>{{ item.waste_type.parent_category }}</small><strong>₹{{ item.price_per_kg|floatformat:2 }}<small> / kg</small></strong></div>{% endfor %}</div>{% else %}<p class="muted-copy">This partner is updating their material catalog.</p>{% endif %}</section>
+    <aside class="panel-card partner-contact-card"><div class="eyebrow eyebrow-muted">A GOOD NEXT STEP</div><h2>Arrange a pickup.</h2><p>Share what you have and where to collect it. The partner will follow up to confirm the details.</p>{% if partner.instructions_text %}<div class="partner-instructions"><span>✳</span>{{ partner.instructions_text }}</div>{% endif %}<a class="button button-dark button-full" href="{% url 'new_pickup_request' partner.pk %}">Request collection <span>↗</span></a><small class="fine-print">You can track the request from your dashboard.</small></aside>
+  </div>
+</main>
 {% endblock %}

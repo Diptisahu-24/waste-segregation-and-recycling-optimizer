@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Log in · EcoCycle{% endblock %}
+{% block content %}
+<main class="auth-layout page-wrap">
+  <section class="auth-aside"><div class="eyebrow eyebrow-light">GOOD TO HAVE YOU BACK</div><h1>Keep your<br>good work<br><em>in motion.</em></h1><p>Pick up where you left off: review your material history, check a pickup, or find your next local recycler.</p><div class="auth-aside-note"><span>↻</span><b>Small actions make a lasting loop.</b></div></section>
+  <section class="auth-card"><div class="eyebrow eyebrow-muted">YOUR ECOCYCLE ACCOUNT</div><h2>Welcome back.</h2><p class="auth-subtitle">Log in to continue.</p>
+    <form method="post" class="form-stack">{% csrf_token %}
+      {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+      <label for="id_username">Username</label>{{ form.username }}{% for error in form.username.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+      <label for="id_password">Password</label>{{ form.password }}{% for error in form.password.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      <button class="button button-dark button-full" type="submit">Log in <span>↗</span></button>
+    </form>
+    <div class="auth-foot">New to EcoCycle? <a href="{% url 'customer_signup' %}">Create an account</a></div>
+  </section>
+</main>
+{% endblock %}

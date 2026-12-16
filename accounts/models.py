@@ -1,6 +1,7 @@
 from django.contrib.auth.models import AbstractUser
 from django.db import models
 
+
 class User(AbstractUser):
     class Role(models.TextChoices):
         CUSTOMER = 'customer', 'Customer'
@@ -14,4 +15,4 @@ class User(AbstractUser):
     longitude = models.FloatField(null=True, blank=True)
 
     def __str__(self):
-        return f"{self.username} ({self.role})"
+        return f'{self.get_full_name() or self.username} · {self.get_role_display()}'

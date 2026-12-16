@@ -1,0 +1,4 @@
+Django>=6.1,<6.2
+Pillow>=11.0
+numpy>=2.2
+tensorflow>=2.22,<2.23
