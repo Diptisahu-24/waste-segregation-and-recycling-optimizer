@@ -4,7 +4,7 @@ from .models import User
 
 
 @admin.register(User)
-class EcoCycleUserAdmin(UserAdmin):
+class SmartWasteUserAdmin(UserAdmin):
     list_display = ('username', 'email', 'role', 'city', 'is_active')
     list_filter = ('role', 'city', 'is_active')
-    fieldsets = UserAdmin.fieldsets + (('EcoCycle profile', {'fields': ('role', 'phone_number', 'city', 'latitude', 'longitude')}),)
+    fieldsets = UserAdmin.fieldsets + (('Smart Waste profile', {'fields': ('role', 'phone_number', 'city', 'latitude', 'longitude')}),)

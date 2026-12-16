@@ -17,7 +17,7 @@ def customer_signup(request):
     if request.method == 'POST' and form.is_valid():
         user = form.save()
         login(request, user)
-        messages.success(request, 'Your EcoCycle account is ready. Let’s give your waste a second life.')
+        messages.success(request, 'Your Smart Waste account is ready. Let’s give your waste a second life.')
         return redirect('customer_dashboard')
     return render(request, 'accounts/signup.html', {'form': form, 'account_type': 'customer'})
 
