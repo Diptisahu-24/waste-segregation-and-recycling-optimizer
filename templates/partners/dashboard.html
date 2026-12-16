@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% block title %}Partner dashboard · EcoCycle{% endblock %}
+{% block title %}Partner dashboard · Waste Segregation{% endblock %}
 {% block content %}
 <main class="page-wrap dashboard-page">
   <div class="page-title-row"><div><div class="eyebrow eyebrow-muted">RECYCLER WORKSPACE</div><h1>{{ partner.business_name }}</h1><p>Manage accepted materials and keep collections moving.</p></div><span class="verification-pill {% if partner.is_verified %}verified{% else %}pending{% endif %}"><i></i>{% if partner.is_verified %}Verified partner{% else %}Awaiting verification{% endif %}</span></div>
@@ -14,7 +14,7 @@
     </section>
   </div>
   <section class="panel-card requests-panel"><div class="panel-heading"><div><div class="eyebrow eyebrow-muted">COLLECTION WORKFLOW</div><h2>Recent pickup requests</h2></div><a class="text-link" href="{% url 'my_requests' %}">Manage requests <span>↗</span></a></div>
-    {% if open_requests %}<div class="activity-list">{% for pickup in open_requests %}<div class="activity-item"><span class="request-symbol">↗</span><div class="activity-copy"><b>{{ pickup.user.get_full_name|default:pickup.user.username }}</b><small>{{ pickup.waste_description|truncatechars:64 }} · {{ pickup.quantity_kg|default:'—' }} kg</small></div><span class="status status-{{ pickup.status }}">{{ pickup.get_status_display }}</span></div>{% endfor %}</div>{% else %}<p class="muted-copy">No new collections right now. Your materials are listed with the EcoCycle community.</p>{% endif %}
+    {% if open_requests %}<div class="activity-list">{% for pickup in open_requests %}<div class="activity-item"><span class="request-symbol">↗</span><div class="activity-copy"><b>{{ pickup.user.get_full_name|default:pickup.user.username }}</b><small>{{ pickup.waste_description|truncatechars:64 }} · {% if pickup.quantity_kg %}{{ pickup.quantity_kg|floatformat:2 }} kg{% else %}amount not provided{% endif %}</small></div><span class="status status-{{ pickup.status }}">{{ pickup.get_status_display }}</span></div>{% endfor %}</div>{% else %}<p class="muted-copy">No new collections right now. Your materials are listed with the recycling community.</p>{% endif %}
   </section>
 </main>
 {% endblock %}

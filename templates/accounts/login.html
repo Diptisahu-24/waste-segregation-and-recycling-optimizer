@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% block title %}Log in · EcoCycle{% endblock %}
+{% block title %}Log in · Waste Segregation{% endblock %}
 {% block content %}
 <main class="auth-layout page-wrap">
   <section class="auth-aside"><div class="eyebrow eyebrow-light">GOOD TO HAVE YOU BACK</div><h1>Keep your<br>good work<br><em>in motion.</em></h1><p>Pick up where you left off: review your material history, check a pickup, or find your next local recycler.</p><div class="auth-aside-note"><span>↻</span><b>Small actions make a lasting loop.</b></div></section>
@@ -11,7 +11,7 @@
       {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
       <button class="button button-dark button-full" type="submit">Log in <span>↗</span></button>
     </form>
-    <div class="auth-foot">New to EcoCycle? <a href="{% url 'customer_signup' %}">Create an account</a></div>
+    <div class="auth-foot">New here? <a href="{% url 'customer_signup' %}">Create an account</a></div>
   </section>
 </main>
 {% endblock %}

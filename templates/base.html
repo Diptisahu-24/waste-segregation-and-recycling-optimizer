@@ -5,8 +5,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f7f2">
-  <meta name="description" content="Classify waste, find trusted recyclers and book a pickup with EcoCycle.">
-  <title>{% block title %}EcoCycle · A better next life for waste{% endblock %}</title>
+  <meta name="description" content="Classify waste, find trusted recyclers and book a pickup with Waste Segregation.">
+  <title>{% block title %}Waste Segregation · A better next life for waste{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
   <script src="{% static 'js/app.js' %}" defer></script>
   {% block extra_head %}{% endblock %}
@@ -14,8 +14,8 @@
 <body>
   <div class="site-shell">
     <header class="site-header">
-      <a class="brand" href="{% url 'home' %}" aria-label="EcoCycle home">
-        <span class="brand-mark">↻</span><span>eco<span class="brand-light">cycle</span></span>
+      <a class="brand" href="{% url 'home' %}" aria-label="Waste Segregation home">
+        <span class="brand-mark">↻</span><span>Waste <span class="brand-light">Segregation</span></span>
       </a>
       <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" data-menu-toggle><span></span><span></span></button>
       <nav class="main-nav" data-menu>
@@ -41,10 +41,10 @@
     {% block content %}{% endblock %}
 
     <footer class="site-footer">
-      <a class="brand brand-footer" href="{% url 'home' %}"><span class="brand-mark">↻</span><span>eco<span class="brand-light">cycle</span></span></a>
+      <a class="brand brand-footer" href="{% url 'home' %}"><span class="brand-mark">↻</span><span>Waste <span class="brand-light">Segregation</span></span></a>
       <p>Small, thoughtful actions. A more circular world.</p>
-      <div class="footer-links"><a href="{% url 'search' %}">Recyclers</a><a href="{% url 'waste_prediction' %}">AI sorter</a><a href="{% url 'customer_signup' %}">Join EcoCycle</a></div>
-      <small>© {% now "Y" %} EcoCycle. Built for a cleaner loop.</small>
+      <div class="footer-links"><a href="{% url 'search' %}">Recyclers</a><a href="{% url 'waste_prediction' %}">AI sorter</a><a href="{% url 'customer_signup' %}">Join the network</a></div>
+      <small>© {% now "Y" %} Waste Segregation. Built for a cleaner loop.</small>
     </footer>
   </div>
 </body>

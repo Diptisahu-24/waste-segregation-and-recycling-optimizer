@@ -1,6 +1,6 @@
-# EcoCycle Waste Marketplace
+# Waste Segregation and Recycling Optimizer
 
-A Django application for classifying waste, discovering verified recycling partners, listing accepted materials and requesting pickups. This local version combines the marketplace models and workflows from the teammate repository with the trained six-class image model and EcoCycle interface already in this checkout.
+A Django application for classifying waste, discovering verified recycling partners, listing accepted materials and requesting pickups. This local version combines the marketplace models and workflows from the teammate repository with the trained six-class image model and Waste Segregation interface already in this checkout.
 
 ## Features
 

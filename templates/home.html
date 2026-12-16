@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% block title %}EcoCycle · Give waste a better next life{% endblock %}
+{% block title %}Waste Segregation · Give waste a better next life{% endblock %}
 {% block content %}
 <main>
   <section class="hero page-wrap">
@@ -14,7 +14,7 @@
       <div class="hero-proof"><span class="proof-icon">✳</span><span>Built around practical choices, not perfect ones.</span></div>
     </div>
 
-    <div class="hero-visual reveal" aria-label="EcoCycle material recovery overview">
+    <div class="hero-visual reveal" aria-label="Waste Segregation material recovery overview">
       <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
       <div class="visual-topline"><span>THE MATERIAL LOOP</span><span class="live-chip"><i></i> OPEN</span></div>
       <div class="leaf-scene">
@@ -30,14 +30,14 @@
     </div>
   </section>
 
-  <section class="signal-row page-wrap" aria-label="EcoCycle features">
+  <section class="signal-row page-wrap" aria-label="Waste Segregation features">
     <span><b>01</b> Identify your materials</span><span class="signal-divider"></span>
     <span><b>02</b> Find a trusted partner</span><span class="signal-divider"></span>
     <span><b>03</b> Arrange a pickup</span>
   </section>
 
   <section class="section page-wrap" id="how-it-works">
-    <div class="section-intro reveal"><div><div class="eyebrow eyebrow-muted">A SMALLER, CLEARER LOOP</div><h2>Good recycling starts<br>with <em>knowing where.</em></h2></div><p>EcoCycle brings simple waste guidance and local recovery partners into one place, so the next step feels easy.</p></div>
+    <div class="section-intro reveal"><div><div class="eyebrow eyebrow-muted">A SMALLER, CLEARER LOOP</div><h2>Good recycling starts<br>with <em>knowing where.</em></h2></div><p>The platform brings simple waste guidance and local recovery partners into one place, so the next step feels easy.</p></div>
     <div class="feature-grid">
       <article class="feature-card feature-card-sage reveal"><div class="feature-top"><span class="feature-index">01 / IDENTIFY</span><span class="feature-icon">◉</span></div><div class="feature-art art-scan"><div class="scan-card"><span>IMAGE ANALYSIS</span><div class="scan-lines"><i></i><i></i><i></i></div><b>Material found <strong>↗</strong></b></div><span class="scan-corner corner-one"></span><span class="scan-corner corner-two"></span></div><h3>Make the right sort.</h3><p>Take or upload a photo. The trained image model suggests a material and a practical next step.</p><a href="{% url 'waste_prediction' %}" class="text-link">Try the AI sorter <span>↗</span></a></article>
       <article class="feature-card feature-card-sand reveal"><div class="feature-top"><span class="feature-index">02 / CONNECT</span><span class="feature-icon">⌖</span></div><div class="feature-art art-map"><div class="map-road road-one"></div><div class="map-road road-two"></div><div class="map-road road-three"></div><span class="map-pin pin-one">⌖</span><span class="map-pin pin-two">⌖</span><span class="map-you">YOU</span><div class="map-caption">LOCAL RECOVERY<br><b>Partners, nearby</b></div></div><h3>Meet your local loop.</h3><p>Browse verified recyclers by material, see their accepted items, and compare pickup options.</p><a href="{% url 'search' %}" class="text-link">Find a recycler <span>↗</span></a></article>
