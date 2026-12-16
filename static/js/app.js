@@ -130,7 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
     canvas.getContext('2d').drawImage(video, 0, 0);
     canvas.toBlob(blob => {
       if (!blob) return;
-      const file = new File([blob], 'ecocycle-capture.jpg', { type: 'image/jpeg' });
+      const file = new File([blob], 'smart-waste-capture.jpg', { type: 'image/jpeg' });
       const transfer = new DataTransfer();
       transfer.items.add(file);
       input.files = transfer.files;

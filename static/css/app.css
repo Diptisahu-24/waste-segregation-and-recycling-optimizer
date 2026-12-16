@@ -23,3 +23,5 @@
 
 
 .partner-card{min-height:275px}.offer-list{margin-top:8px;border-top:1px solid #edf0ea}.offer-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #edf0ea;color:var(--soft);font-size:9px}.offer-row strong{color:var(--green);font:700 10px var(--display);white-space:nowrap}.offer-row strong small{margin-left:3px;color:var(--muted);font:400 8px var(--sans)}.offer-more{display:block;padding-top:6px;color:var(--muted);font-size:8px}
+
+.brand-name{display:flex;flex-direction:column;gap:2px;line-height:1.05;letter-spacing:-.045em;font-size:15px}.brand-name-main{white-space:nowrap}.brand-name small{padding-left:1px;color:var(--muted);font:600 8px/1.2 var(--sans);letter-spacing:.06em;text-transform:none}@media(max-width:940px){.brand{font-size:17px}.brand-name{font-size:13px}.brand-name small{font-size:7px}.main-nav{gap:12px;font-size:9px}}@media(max-width:700px){.brand{font-size:16px}.brand-name{font-size:13px}.brand-name small{font-size:7px}}@media(max-width:420px){.brand{font-size:14px}.brand-name{font-size:11px}.brand-name small{font-size:6px}}

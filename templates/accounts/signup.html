@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% block title %}{% if account_type == 'partner' %}Join as a recycler{% else %}Create your account{% endif %} · Waste Segregation{% endblock %}
+{% block title %}{% if account_type == 'partner' %}Join as a recycler{% else %}Create your account{% endif %} · Smart Waste Segregation and Recycling Optimizer{% endblock %}
 {% block content %}
 <main class="auth-layout auth-layout-signup page-wrap">
   <section class="auth-aside"><div class="eyebrow eyebrow-light">A BETTER LOOP STARTS HERE</div><h1>{% if account_type == 'partner' %}Make recovery<br>your <em>business.</em>{% else %}Waste has a<br>better <em>next step.</em>{% endif %}</h1><p>{% if account_type == 'partner' %}List the materials you accept, share your rates, and connect with people ready to recycle.{% else %}Classify what you have, discover trusted partners, and keep your pickups in one place.{% endif %}</p><div class="auth-aside-note"><span>✳</span><b>Practical progress beats perfect plans.</b></div></section>

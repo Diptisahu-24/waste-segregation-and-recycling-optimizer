@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% block title %}{{ page_title }} · Waste Segregation{% endblock %}
+{% block title %}{{ page_title }} · Smart Waste Segregation and Recycling Optimizer{% endblock %}
 {% block content %}
 <main class="page-wrap dashboard-page">
   <div class="page-title-row"><div><div class="eyebrow eyebrow-muted">COLLECTION TRACKER</div><h1>{{ page_title }}</h1><p>A clear view of each request and its next step.</p></div>{% if user.role == 'customer' %}<a href="{% url 'search' %}" class="button button-dark">Find a recycler <span>↗</span></a>{% endif %}</div>

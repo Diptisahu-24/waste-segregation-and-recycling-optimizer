@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% block title %}Your dashboard · Waste Segregation{% endblock %}
+{% block title %}Your dashboard · Smart Waste Segregation and Recycling Optimizer{% endblock %}
 {% block content %}
 <main class="page-wrap dashboard-page">
   <div class="page-title-row"><div><div class="eyebrow eyebrow-muted">YOUR CIRCULARITY DESK</div><h1>Hello, {{ user.first_name|default:user.username }}.</h1><p>Everything you’ve sorted and scheduled, all in one place.</p></div><a href="{% url 'waste_prediction' %}" class="button button-dark">Sort something <span>↗</span></a></div>

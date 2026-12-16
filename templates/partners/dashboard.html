@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% block title %}Partner dashboard · Waste Segregation{% endblock %}
+{% block title %}Partner dashboard · Smart Waste Segregation and Recycling Optimizer{% endblock %}
 {% block content %}
 <main class="page-wrap dashboard-page">
   <div class="page-title-row"><div><div class="eyebrow eyebrow-muted">RECYCLER WORKSPACE</div><h1>{{ partner.business_name }}</h1><p>Manage accepted materials and keep collections moving.</p></div><span class="verification-pill {% if partner.is_verified %}verified{% else %}pending{% endif %}"><i></i>{% if partner.is_verified %}Verified partner{% else %}Awaiting verification{% endif %}</span></div>
